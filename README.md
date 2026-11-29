@@ -21,8 +21,22 @@ This is my first shell, so it's not amazing, but hey I made it :)
 
 # Installation
 
+Install rustup if you haven't already:
+```
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+```
+
+Install amane if you haven't already:
+```
+git clone https://github.com/MystiaFin/amane
+cd amane
+cargo install --path cli
+```
+
 Clone the repo:
-`git clone https://github.com/imACanOfDrPepper/inaba ~/.config/amane`
+```
+git clone https://github.com/imACanOfDrPepper/inaba ~/.config/amane
+```
 
 Build the shell and launch it:
 
