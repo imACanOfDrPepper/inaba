@@ -33,6 +33,11 @@ cd amane
 cargo install --path cli
 ```
 
+If it says "unknown command", add `.cargo/bin` to your `$PATH` like so:
+```
+export PATH="$HOME/.cargo/bin:$PATH"
+```
+
 Clone the repo:
 ```
 git clone https://github.com/imACanOfDrPepper/inaba ~/.config/amane
