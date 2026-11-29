@@ -162,7 +162,7 @@ fn clicked_audio(_: Button) {
 fn scrolled_audio(scroll: Scroll) {
     let volume = i32::from(Audio::read().volume());
 
-    let step: i32 = (scroll.y * 5.).round() as i32;
+    let step: i32 = -1 * (scroll.y * 5.).round() as i32;
 
     let changed = (volume + step).clamp(0, 100);
 
