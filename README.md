@@ -17,60 +17,33 @@ https://github.com/user-attachments/assets/6f5c4d70-1954-42de-815e-a1e37ffa14b7
 - Lock screen with power controls
 - Haha funny Activate Linux widget
 
-This is my first shell, so it's not amazing, but hey I made it :)
-
 # Installation
 
-Install rustup if you haven't already:
-```
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-```
+## Build Dependencies
 
-Install amane if you haven't already:
-```
-git clone https://github.com/MystiaFin/amane
-cd amane
-cargo install --path cli
-```
+- cargo
+- amane
 
-If it says "unknown command", add `.cargo/bin` to your `$PATH` like so:
-```
-export PATH="$HOME/.cargo/bin:$PATH"
-```
+## Building
 
-Clone the repo:
+Clone the repo, build the shell and launch it:
 ```
-git clone https://github.com/imACanOfDrPepper/inaba ~/.config/amane
-```
-
-Build the shell and launch it:
-
-```
-amane compile
-amane run
+git clone https://github.com/imACanOfDrPepper/inaba ~/.config/amane # Clone
+amane compile # Build
+amane run # Launch
 ```
 
 `amane run` only starts the compiled shell, so run `amane compile` again after pulling changes. While editing the config, `amane dev` rebuilds and restarts it on every save.
 
-Or start it with your compositor (Hyprland here):
+Add it to your compositor's config to launch it on startup:
 
 ```
 hl.on("hyprland.start", function() hl.exec_cmd("amane run") end)
 ```
 
-It also uses a namespace called `inaba-desktop-widget`, so you can apply blur to widgets:
+# Extra stuff
 
-```
-hl.layer_rule({ match = { namespace = "inaba-desktop-widget" }, blur = true })
-```
-
-# Dependencies
-
-- amane
-- A compositor of your choice, Hyprland for me
-- JetBrains Mono Font
-
-# IPC
+## IPC
 
 Everything is driven through `amane ipc call`, so it is easy to bind:
 
@@ -87,7 +60,16 @@ amane ipc call clear-notifs
 
 </details>
 
+## Namespace
+
+Inaba uses a namespace called `inaba-desktop-widget` for its desktop widgets, so you can apply blur to them like so:
+
+```
+hl.layer_rule({ match = { namespace = "inaba-desktop-widget" }, blur = true })
+```
+
 # Notes
 
-This is my config that I daily-drive. Expect random features that are there because I wanted them and occasional breakage.
-Also modify this to your heart's content :)
+This is my shell that I daily-drive. Expect random features that are there because I wanted them and occasional breakage.
+
+This is also my first shell, so it's not amazing, but hey I made it :)
