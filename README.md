@@ -68,6 +68,10 @@ Inaba uses a namespace called `inaba-desktop-widget` for its desktop widgets, so
 hl.layer_rule({ match = { namespace = "inaba-desktop-widget" }, blur = true })
 ```
 
+## Lock screen wallpaper
+
+Currently, the lock screen checks the exact path `/home/drpepper/Pictures/Wallpapers/lagtrain.png` to find a wallpaper. I know this is not a good idea, please open an issue if you have a better one :)
+
 # Notes
 
 This is my shell that I daily-drive. Expect random features that are there because I wanted them and occasional breakage.
